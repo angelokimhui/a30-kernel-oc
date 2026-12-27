@@ -41,6 +41,10 @@ w /sys/devices/platform/11500000.mali/highspeed_load 75
 w /sys/devices/platform/11500000.mali/highspeed_clock 1100000
 w /sys/devices/platform/11500000.mali/highspeed_delay 0
 
+# eMMC scheduler / read-ahead
+w /sys/block/mmcblk0/queue/scheduler maple
+w /sys/block/mmcblk0/queue/read_ahead_kb 1024
+
 # Memory interface minimum frequency
 w /sys/class/devfreq/17000010.devfreq_mif/scaling_devfreq_min 1014000
 
@@ -191,6 +195,18 @@ while true; do
     weq /sys/devices/platform/10070000.BIG/hotplug_out_temp 200
     weq /sys/devices/platform/10070000.BIG/hotplug_in_temp 190
     weq /sys/power/cpufreq_max_limit -1
+
+    # eMMC scheduler and read-ahead
+    if [ -r /sys/block/mmcblk0/queue/scheduler ]; then
+        read -r sched_cur < /sys/block/mmcblk0/queue/scheduler
+        case "$sched_cur" in
+            *"[maple]"*) ;;
+            *) if echo maple > /sys/block/mmcblk0/queue/scheduler 2>/dev/null; then
+                   echo "guard restored scheduler: $sched_cur -> maple"
+               fi ;;
+        esac
+    fi
+    wge /sys/block/mmcblk0/queue/read_ahead_kb 1024
 
     # HMP / MIF / swappiness floors and choices
     weq /sys/kernel/hmp/up_threshold 400
