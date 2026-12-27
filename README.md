@@ -24,6 +24,9 @@ bootloader).
   - `stock_vbmeta.img.gz` (gzip of the `vbmeta` partition)
   - `checksums.txt` — SHA-256 sums
   - Uncompressed `stock_dtbo.img` / `stock_dtb.img` are also kept locally at `~/a30-local-backup/`.
+- `patched/` — modified partition images (gzip):
+  - `stock_dtbo_oc_1100_2184.img.gz` — Stage A OC DTBO (big 2184000 / GPU 1100000).
+  - `stock_vbmeta_disabled.img.gz` — stock vbmeta with AVB `flags=3` (verification + dm-verity disabled), required so the unsigned patched DTBO is accepted. See `docs/vbmeta-patch.md`.
 - `tools/inspect_fdt.js` — Bun script to parse DTBO tables and dump selected FDT nodes/properties.
 - `docs/performance-tuning.md` — exact live tuning profile and verification results.
 - `docs/overclock-research.md` — Exynos 7904 ECT/DTB/DTBO findings and the overclock plan.
@@ -40,7 +43,9 @@ bootloader).
 - A lightweight `perftune-sh` guard restores values within ~5 s if Samsung framework resets them (observed GPU min clock and swappiness being reset).
 - Hardware critical thermal shutdown and battery safety were left intact.
 - Stock DTBO/DTB have been dumped and analysed.
-- **Stage A DTBO-only overclock applied and flashed:** big CPU cap 1768000 → 2184000, GPU cap 845000 → 1100000, constraint/UFC tables expanded in the stock A30 DTBO overlays (patched from stock, all other fragments untouched). Verification after reboot pending. See `docs/oc-stage1.md`; patched image in `patched/stock_dtbo_oc_1100_2184.img.gz`.
+- **Stage A DTBO-only overclock patched:** big CPU cap 1768000 → 2184000, GPU cap 845000 → 1100000, constraint/UFC tables expanded in the stock A30 DTBO overlays (patched from stock, all other fragments untouched). Patched image in `patched/stock_dtbo_oc_1100_2184.img.gz`.
+- **Patched vbmeta prepared:** `patched/stock_vbmeta_disabled.img.gz` (AVB `flags=3`, Magisk Samsung method) disables boot verification/dm-verity so the unsigned patched DTBO (and custom boot/system) are accepted. It must be flashed together with the patched DTBO; see `docs/vbmeta-patch.md`.
+- Current incident: custom DTBO flashed without patched vbmeta → bootloader error in Download mode; recover with stock DTBO first, then flash patched vbmeta + patched DTBO.
 
 ## Revert performance tuning on device
 
@@ -67,6 +72,9 @@ su -c 'gunzip -c /data/data/com.termux/files/home/a30-kernel/backup/stock_boot.i
 
 # stock vbmeta
 su -c 'gunzip -c /data/data/com.termux/files/home/a30-kernel/backup/stock_vbmeta.img.gz | dd of=/dev/block/by-name/vbmeta bs=1M conv=fsync'
+
+# patched vbmeta (AVB flags=3: verification + verity disabled)
+su -c 'gunzip -c /data/data/com.termux/files/home/a30-kernel/patched/stock_vbmeta_disabled.img.gz | dd of=/dev/block/by-name/vbmeta bs=1M conv=fsync'
 ```
 
 Always keep the stock images somewhere off-device as well (Odin/download mode recovery).

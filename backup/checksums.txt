@@ -12,6 +12,10 @@ a0d9fd3ab06832610606c575e74c9490062afc6c44183616b4dbfb7c444f44ee  stock_boot.img
 36e29caf4b457f310caec983cbe303a7aaed6ae909232982b23c5c1f5d5728a0  stock_dtbo_oc_1100_2184.img (raw)
 d80f75a670090c3299c6e8d1103bcab4551518af012b8531bbfc3240943174fb  stock_dtbo_oc_1100_2184.img.gz
 
+# Patched vbmeta (stock vbmeta + AVB flags=3: HASHTREE_DISABLED | VERIFICATION_DISABLED)
+2f22948d92edba96aa43b80dc8077ccfa2bcf7c4c926bb94ac8788ea2b11a394  stock_vbmeta_disabled.img (raw)
+bc796452d95ca89a9a0bafbd1534e58f5a8dd1af8066770be2e58df29b0bd8fb  stock_vbmeta_disabled.img.gz
+
 # Persisted tuning files (Stage A)
 a61396eb32dc2c5f241381c8d3f25958befaff29f14578d178f222386b9fb639  system/etc/init/perftune.rc
 7f28e1914dc8810d4d957aa0148cb7a45ce1bb10c95b6b277505861e72d5c603  system/etc/perftune.sh

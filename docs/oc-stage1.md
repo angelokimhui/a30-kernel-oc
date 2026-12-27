@@ -1,6 +1,6 @@
 # Stage A — DTBO-only overclock
 
-Status: **patched DTBO flashed to `/dev/block/by-name/dtbo`, verification after reboot pending.**
+Status: **patched DTBO flashed without patched vbmeta — bootloader rejected it (unsigned DTBO fails stock `vbmeta` chain verification) and device stopped in Download mode error. Recovery: reflash stock DTBO, then flash `patched/stock_vbmeta_disabled.img.gz` together with the patched DTBO. See `docs/vbmeta-patch.md`.**
 
 ## Targets
 
@@ -64,6 +64,17 @@ Restore:
 su -c 'dd if=/data/local/tmp/stock_dtbo.img of=/dev/block/by-name/dtbo bs=1M conv=fsync'
 ```
 (or `gunzip -c backup/stock_dtbo.img.gz | dd ...`)
+
+### Required vbmeta companion
+
+Stock `vbmeta` has a chain partition descriptor for `dtbo` pointing at Samsung's key, and the stock `dtbo` image carries an AVB footer. The patched DTBO has no AVB footer, so it **cannot boot with stock vbmeta**. Flash the patched vbmeta alongside it:
+
+```sh
+gunzip -c patched/stock_vbmeta_disabled.img.gz > /data/local/tmp/vbmeta_disabled.img
+su -c 'dd if=/data/local/tmp/vbmeta_disabled.img of=/dev/block/by-name/vbmeta bs=1M conv=fsync'
+```
+
+Raw sha256: `2f22948d92edba96aa43b80dc8077ccfa2bcf7c4c926bb94ac8788ea2b11a394`. Details in `docs/vbmeta-patch.md`. When reverting to stock vbmeta, also restore stock DTBO.
 
 ## Post-reboot verification checklist
 
