@@ -45,7 +45,8 @@ w /sys/devices/platform/11500000.mali/highspeed_delay 0
 w /sys/class/devfreq/17000010.devfreq_mif/scaling_devfreq_min 1014000
 
 # Scheduler and VM tunables blocked to init
-w /proc/sys/kernel/sched_min_granularity_ns 1000000
+w /proc/sys/kernel/sched_min_granularity_ns 500000
+w /proc/sys/kernel/sched_migration_cost_ns 100000
 w /proc/sys/vm/swappiness 160
 w /proc/sys/vm/vfs_cache_pressure 60
 w /proc/sys/vm/dirty_writeback_centisecs 300
@@ -88,6 +89,7 @@ for f in \
     /sys/devices/platform/11500000.mali/dvfs_max_lock_status \
     /sys/class/devfreq/17000010.devfreq_mif/scaling_devfreq_min \
     /proc/sys/kernel/sched_min_granularity_ns \
+    /proc/sys/kernel/sched_migration_cost_ns \
     /proc/sys/vm/swappiness \
     /proc/sys/vm/vfs_cache_pressure \
     /proc/sys/vm/dirty_writeback_centisecs \
@@ -148,7 +150,7 @@ while true; do
     weq /sys/devices/platform/11500000.mali/tmu 0
     wge /sys/kernel/gpu/gpu_max_clock 1100000
     wge /sys/kernel/gpu/gpu_min_clock 450000
-    wge /sys/devices/platform/11500000.mali/highspeed_clock 845000
+    wge /sys/devices/platform/11500000.mali/highspeed_clock 1100000
     weq /sys/devices/platform/11500000.mali/highspeed_load 75
     weq /sys/devices/platform/11500000.mali/highspeed_delay 0
     weq /sys/devices/platform/11500000.mali/dvfs_period 50
@@ -197,6 +199,12 @@ while true; do
     weq /sys/kernel/hmp/down_compensation_enabled 1
     weq /sys/kernel/hmp/packing_enable 1
     wge /sys/class/devfreq/17000010.devfreq_mif/scaling_devfreq_min 1014000
+    weq_cat /proc/sys/kernel/sched_latency_ns 5000000
+    weq_cat /proc/sys/kernel/sched_wakeup_granularity_ns 2000000
+    weq_cat /proc/sys/kernel/sched_child_runs_first 1
+    weq_cat /proc/sys/kernel/sched_tunable_scaling 0
+    weq_cat /proc/sys/kernel/sched_min_granularity_ns 500000
+    weq_cat /proc/sys/kernel/sched_migration_cost_ns 100000
     weq_cat /proc/sys/vm/swappiness 160
 
     sleep 5
