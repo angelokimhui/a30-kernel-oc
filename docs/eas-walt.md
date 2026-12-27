@@ -33,8 +33,9 @@ CI:
 
 ## Test boot image
 
-`patched/boot_eas_walt_stage1.img.gz` — repacked from current `final-oc/boot.img`
-base (`846a419`, Magisk ramdisk preserved byte-for-byte, signer/AVB tail kept):
+`eas-port/boot.img` (and compressed copy `patched/boot_eas_walt_stage1.img.gz`)
+— repacked from current `final-oc/boot.img` base (`846a419`, Magisk ramdisk
+preserved byte-for-byte, signer/AVB tail kept):
 - raw sha256: `d3153a62eb0f3e8614ee6d746c730095da7f3db113ba06e7dd51fc7b7e36f7f8`
 - gz sha256: `949bf34166690339f44ba280dbe2f780f638e515ef2f4d893099f6bf668660d6`
 - kernel sha256: `08d6d0e2c1d18ecb132435cd1e54bef3c41b6b51848ecae1df0bdfe049614228`
