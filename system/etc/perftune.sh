@@ -25,12 +25,17 @@ w() {
 setprop ctl.stop sec-thermal-1-0
 sleep 1
 
-# HMP scheduler aggressiveness
-w /sys/kernel/hmp/up_threshold 400
-w /sys/kernel/hmp/down_threshold 160
-w /sys/kernel/hmp/load_avg_period_ms 16
-w /sys/kernel/hmp/down_compensation_enabled 1
-w /sys/kernel/hmp/packing_enable 1
+# EAS/WALT scheduler and schedutil governor tunables
+w /sys/devices/system/cpu/cpufreq/policy0/scaling_governor schedutil
+w /sys/devices/system/cpu/cpufreq/policy6/scaling_governor schedutil
+w /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
+w /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us 500
+w /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 5000
+w /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 5000
+w /sys/devices/system/cpu/cpufreq/policy0/schedutil/iowait_boost_enable 1
+w /sys/devices/system/cpu/cpufreq/policy6/schedutil/iowait_boost_enable 1
+w /proc/sys/kernel/sched_use_walt_cpu_util 1
+w /proc/sys/kernel/sched_use_walt_task_util 1
 
 # GPU DVFS governor/tunables (governor first: selecting it resets locks)
 w /sys/kernel/gpu/gpu_governor Interactive
@@ -76,12 +81,12 @@ w /sys/devices/platform/11500000.mali/tmu 0
 
 echo "-- readback --"
 for f in \
-    /sys/kernel/hmp/up_threshold \
-    /sys/kernel/hmp/down_threshold \
-    /sys/kernel/hmp/load_avg_period_ms \
-    /sys/kernel/hmp/down_compensation_threshold \
-    /sys/kernel/hmp/down_compensation_enabled \
-    /sys/kernel/hmp/packing_enable \
+    /sys/devices/system/cpu/cpufreq/policy0/scaling_governor \
+    /sys/devices/system/cpu/cpufreq/policy6/scaling_governor \
+    /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us \
+    /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us \
+    /proc/sys/kernel/sched_use_walt_cpu_util \
+    /proc/sys/kernel/sched_use_walt_task_util \
     /sys/kernel/gpu/gpu_governor \
     /sys/kernel/gpu/gpu_min_clock \
     /sys/kernel/gpu/gpu_max_clock \
@@ -159,33 +164,21 @@ while true; do
     weq /sys/devices/platform/11500000.mali/highspeed_delay 0
     weq /sys/devices/platform/11500000.mali/dvfs_period 50
 
-    # CPU: do not allow frequency caps or lower floors
-    weq /sys/devices/system/cpu/cpufreq/policy0/scaling_governor interactive
-    weq /sys/devices/system/cpu/cpufreq/policy6/scaling_governor interactive
+    # CPU: EAS/WALT + schedutil; do not allow frequency caps or lower floors
+    weq /sys/devices/system/cpu/cpufreq/policy0/scaling_governor schedutil
+    weq /sys/devices/system/cpu/cpufreq/policy6/scaling_governor schedutil
     wge /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 1586000
-    wge /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 1768000
+    wge /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 2184000
     wge /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 757000
     wge /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 1144000
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/hispeed_freq 1586000
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/hispeed_freq 2184000
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/go_hispeed_load 65
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/go_hispeed_load 65
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/target_loads 70
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/target_loads 70
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/above_hispeed_delay 0
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/above_hispeed_delay 0
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/min_sample_time 80000
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/min_sample_time 80000
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/io_is_busy 1
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/io_is_busy 1
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/boost 0
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/boost 0
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/boostpulse_duration 100000
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/boostpulse_duration 100000
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/timer_rate 12000
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/timer_rate 12000
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/timer_slack 10000
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/timer_slack 10000
+    weq /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
+    weq /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us 500
+    weq /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 5000
+    weq /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 5000
+    weq /sys/devices/system/cpu/cpufreq/policy0/schedutil/iowait_boost_enable 1
+    weq /sys/devices/system/cpu/cpufreq/policy6/schedutil/iowait_boost_enable 1
+    weq_cat /proc/sys/kernel/sched_use_walt_cpu_util 1
+    weq_cat /proc/sys/kernel/sched_use_walt_task_util 1
 
     # Thermal-mitigation guard
     weq /sys/class/thermal/thermal_zone0/mode disabled
@@ -208,12 +201,7 @@ while true; do
     fi
     wge /sys/block/mmcblk0/queue/read_ahead_kb 1024
 
-    # HMP / MIF / swappiness floors and choices
-    weq /sys/kernel/hmp/up_threshold 400
-    weq /sys/kernel/hmp/down_threshold 160
-    weq /sys/kernel/hmp/load_avg_period_ms 16
-    weq /sys/kernel/hmp/down_compensation_enabled 1
-    weq /sys/kernel/hmp/packing_enable 1
+    # MIF / swappiness floors and choices
     wge /sys/class/devfreq/17000010.devfreq_mif/scaling_devfreq_min 1014000
     weq_cat /proc/sys/kernel/sched_latency_ns 5000000
     weq_cat /proc/sys/kernel/sched_wakeup_granularity_ns 2000000

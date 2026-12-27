@@ -1,7 +1,7 @@
 # Performance defaults for Samsung Galaxy A30 (SM-A305N / Exynos 7904)
 # Applies CPU governor, CFS, eMMC I/O and memory defaults at boot.
 # A root helper (/system/etc/perftune.sh, run as u:r:magisk:s0) applies the
-# SELinux-blocked scheduler/GPU/HMP/VM tunables and disables Samsung's thermal
+# SELinux-blocked scheduler/GPU/EAS-WALT/VM tunables and disables Samsung's thermal
 # mitigations (thermal zones, GPU TMU throttle, thermal CPU hotplug, HAL).
 # Delete both files and reboot to revert.
 
@@ -28,35 +28,15 @@ service perftune-sh /system/bin/sh /system/etc/perftune.sh
 # CPU frequency scaling. Applied once boot completes so these values run after
 # the vendor init (init.exynos7904.rc) writes its defaults.
 on property:sys.boot_completed=1
-    # Little cluster (policy0: CPUs 0-5)
-    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor interactive
+    # LITTLE cluster (policy0: CPUs 0-5) - EAS/WALT + schedutil
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor schedutil
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 757000
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 1586000
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/hispeed_freq 1586000
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/go_hispeed_load 65
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/target_loads 70
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/above_hispeed_delay 0
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/min_sample_time 80000
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/timer_rate 10000
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/timer_slack 10000
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/io_is_busy 1
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/boostpulse_duration 100000
-    write /sys/devices/system/cpu/cpufreq/policy0/interactive/boost 0
 
-    # Big cluster (policy6: CPUs 6-7)
-    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor interactive
+    # BIG cluster (policy6: CPUs 6-7) - EAS/WALT + schedutil
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor schedutil
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 1144000
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 2184000
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/hispeed_freq 2184000
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/go_hispeed_load 65
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/target_loads 70
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/above_hispeed_delay 0
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/min_sample_time 80000
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/timer_rate 10000
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/timer_slack 10000
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/io_is_busy 1
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/boostpulse_duration 100000
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/boost 0
 
     # Re-apply swappiness after vendor init's on-boot default (130)
     write /proc/sys/vm/swappiness 160

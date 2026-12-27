@@ -35,7 +35,8 @@ d3153a62eb0f3e8614ee6d746c730095da7f3db113ba06e7dd51fc7b7e36f7f8  patched/boot_e
 cbaffafc4d689b91e10bc702bd06d85af663c76799d2bd27e554d6dd5feabd33  boot_oc_fix_odin.tar
 
 # Persisted tuning files (Stage 3: little 1586000 restored, BIG 2184000, GPU 1100000)
-a61396eb32dc2c5f241381c8d3f25958befaff29f14578d178f222386b9fb639  system/etc/init/perftune.rc
-22fd8677892d4da1f802de22fe758ebac105c971e9263126cb2b9d594bbe50bb  system/etc/perftune.sh
+# Persisted tuning files (EAS/WALT: schedutil governor, WALT sysctls, BIG 2184000, GPU 1100000)
+608bcc2a50851de836ac78374b3dbc1e1ecb1d94e41a90ce05530c3437fc42f1  system/etc/init/perftune.rc
+b025d97606d5fe276dc30d074f05b08f5bf25da3f5048f49bf6c21a60b837dc2  system/etc/perftune.sh
 56be9c7fa09e01df8a75ba8fe2b47944437b5262346dce85d89d8dc81771ed18  tools/inspect_fdt.js
 5948521540bfaa59570556a4f1a86e3b3aa6a9dc0ea4218d343c731149d2f395  tools/patch_dtbo.js
