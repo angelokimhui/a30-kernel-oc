@@ -16,6 +16,11 @@ d80f75a670090c3299c6e8d1103bcab4551518af012b8531bbfc3240943174fb  stock_dtbo_oc_
 2f22948d92edba96aa43b80dc8077ccfa2bcf7c4c926bb94ac8788ea2b11a394  stock_vbmeta_disabled.img (raw)
 bc796452d95ca89a9a0bafbd1534e58f5a8dd1af8066770be2e58df29b0bd8fb  stock_vbmeta_disabled.img.gz
 
+# Fixed OC boot image (kernel d0afd0d: OC patches + skip_initramfs ignored for Magisk)
+3e07c1edff4e1c907ea15b92b46854e8d65a2ff0489199c033e244e52d8abebc  boot_oc_fix.img (raw)
+5741e77510bf44a673249423fb48b556d28671c570e1e2ac00667b21011f5e2f  boot_oc_fix.img.gz
+cbaffafc4d689b91e10bc702bd06d85af663c76799d2bd27e554d6dd5feabd33  boot_oc_fix_odin.tar
+
 # Persisted tuning files (Stage A)
 a61396eb32dc2c5f241381c8d3f25958befaff29f14578d178f222386b9fb639  system/etc/init/perftune.rc
 22fd8677892d4da1f802de22fe758ebac105c971e9263126cb2b9d594bbe50bb  system/etc/perftune.sh
