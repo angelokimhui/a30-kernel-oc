@@ -1,11 +1,11 @@
 # EAS + WALT port images
 
-## Stage 5 — input boost, devfreq boost, schedtune assist, schedutil tuning
+## Stage 5 — input boost, devfreq boost, schedtune assist, schedutil tuning (bootlogo fix)
 
 - `boot.img` — raw 36 MiB boot image, Magisk ramdisk preserved
-- sha256: `699e9ac0ce4004e15b5c54cb58abaab480774123925626d7d85d90a2bbe8c8be`
-- kernel: `8bb86c861b2852a8d75135177650c28a0a0633cb425e2e35f836b853a839b9f4`
-- kernel branch `eas-walt`, commits `c6d6e380`, `4edcbbb5`, `0685f0aa`, build run `52179548435`
+- sha256: `c27f1f4d661b182fb71d0a21493655ad8b4ffa6f37180d5f3837e71647a8afa4`
+- kernel: `7c4ccd57f6331615d6e29e553bbaacf7aaf964d0b06224f6b46044b405d4c869`
+- kernel branch `eas-walt`, commits `c6d6e380`, `4edcbbb5`, `0685f0aa`, boot fix `0fae014c`, build run `52180567693`
 - gz copy: `patched/boot_eas_walt_stage5.img.gz`
 - Requires updated `/system/etc/init/perftune.rc` + `/system/etc/perftune.sh`
   (CPU input boost params, EAS schedtune defaults, WALT enabled,
