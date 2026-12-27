@@ -215,7 +215,7 @@ while true; do
     weq /dev/stune/top-app/schedtune.prefer_idle 1
     weq /dev/stune/foreground/schedtune.prefer_idle 1
     weq /sys/module/cpu_boost/parameters/input_boost_ms 60
-    weq /sys/module/cpu_boost/parameters/sched_boost_on_input 1
+    weq /sys/module/cpu_boost/parameters/sched_boost_on_input Y
     if [ -r /sys/module/cpu_boost/parameters/input_boost_freq ]; then
         read -r cur < /sys/module/cpu_boost/parameters/input_boost_freq
         case "$cur" in

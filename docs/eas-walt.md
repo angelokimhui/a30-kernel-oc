@@ -179,7 +179,7 @@ WALT remains enabled as the utilization source (no PELT switch).
 - Boot image (Magisk ramdisk preserved):
   - `final-oc/boot.img` = `eas-port/boot.img` raw sha256 `19544975ac5f1a95175c2ccc9013f19d5218adf520670457f2271099a2659198`
   - gz copy `patched/boot_eas_walt_stage5.img.gz`: `a26d62ecaccbdd10ffe108346374d578274784b4e6d7569a4b0a3189c35a0e5b`
-- Updated perftune (`system/etc/perftune.sh` sha256 `32e700c25d5dcf8977e66d092617799fe7aad7410c4b9c647fd6176412b2f18a`,
+- Updated perftune (`system/etc/perftune.sh` sha256 `4cefb0eeca6de58879e89a8a6fbf9471aa50db860ad95a20d675aa2c387b7ef1`,
   `system/etc/init/perftune.rc` sha256 `6b20399648f27ad44e1e679a3b5a8c6ca4a5ee793c589f6a40f49a24d618ff33`) sets input boost, devfreq
   boost tunables via kernel defaults, and EAS schedtune defaults; guard keeps
   them and `down_rate_limit_us=15000`.

@@ -47,6 +47,6 @@ cbaffafc4d689b91e10bc702bd06d85af663c76799d2bd27e554d6dd5feabd33  boot_oc_fix_od
 
 # Persisted tuning files (EAS/WALT Stage 5: input/devfreq boost, stune, schedutil, WALT)
 6b20399648f27ad44e1e679a3b5a8c6ca4a5ee793c589f6a40f49a24d618ff33  system/etc/init/perftune.rc
-32e700c25d5dcf8977e66d092617799fe7aad7410c4b9c647fd6176412b2f18a  system/etc/perftune.sh
+4cefb0eeca6de58879e89a8a6fbf9471aa50db860ad95a20d675aa2c387b7ef1  system/etc/perftune.sh
 56be9c7fa09e01df8a75ba8fe2b47944437b5262346dce85d89d8dc81771ed18  tools/inspect_fdt.js
 5948521540bfaa59570556a4f1a86e3b3aa6a9dc0ea4218d343c731149d2f395  tools/patch_dtbo.js
