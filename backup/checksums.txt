@@ -1,0 +1,13 @@
+# Compressed backups stored in this repo
+da2bb575418f7019d9f6467025516054a61d1c8776053bc46218605bd78caee3  stock_dtbo.img.gz
+4f944af6a635c0287cff18a8b788be8c5aee70e3a8f2facff891053fded80589  stock_dtb.img.gz
+a0d9fd3ab06832610606c575e74c9490062afc6c44183616b4dbfb7c444f44ee  stock_boot.img.gz
+4fdf1723ed9bd5d60cdfe829b0dd1af006773011ba1387821cc3e0a365b62baa  stock_vbmeta.img.gz
+
+# Uncompressed partition images (kept locally at ../a30-local-backup)
+2ded5a6b2a039dad1a51042c62d3ed4464a9079f9b3179695107a6fd1e5b770c  stock_dtbo.img
+890888f7ea49cef75b4512d55d0811e6e1e56d8be7de37188b2fa5e829e1006e  stock_dtb.img
+
+# Persisted tuning files
+fab56da2c25cd448d5c463bf4f73b88707504bab4beefa5d3f03a42dfea267f4  system/etc/init/perftune.rc
+c7aa21129181cf12cbdf31200e199469019c2d2e4da4e19b68130cd27979c15d  system/etc/perftune.sh

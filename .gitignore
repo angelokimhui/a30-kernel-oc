@@ -1,0 +1,9 @@
+# local secrets / transient API output — never commit
+.a30-gh-token
+gh_headers.txt
+gh_user.json
+repo_create.json
+*.token
+*.log
+node_modules/
+*.tmp

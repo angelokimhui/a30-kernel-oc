@@ -1,1 +1,71 @@
-# a30-kernel-oc
+# Galaxy A30 (SM-A305N) Performance / Kernel OC Lab
+
+Private notebook and backup repo for tuning a rooted Samsung Galaxy A30
+(SM-A305N, Exynos 7904, Android 11, kernel 4.4.177, Magisk 31.1, unlocked
+bootloader).
+
+## Device / environment
+
+- CPU: Exynos 7904 — 6x Cortex-A53 (policy0) + 2x Cortex-A73 (policy6)
+- GPU: Mali-G71 (Mali driver b_r25p1)
+- RAM: 2.8 GB + 2.25 GB zram (zstd)
+- Root shell context: `u:r:magisk:s0` (Magisk domain permissive, global SELinux Enforcing)
+- `/system` is part of the ext4 root `/` (system-as-root, no ramdisk); remount with `mount -o rw,remount /` and restore with `mount -o ro,remount /`.
+- Partitions: `boot` (mmcblk0p15), `dtb` (p17), `dtbo` (p18), `vbmeta` (p22), `system` (p25), `vendor` (p26).
+
+## What is in this repo
+
+- `system/etc/init/perftune.rc` — persistent init tuning + `perftune-sh` service definition.
+- `system/etc/perftune.sh` — root helper/guard running as `u:r:magisk:s0`: applies SELinux-blocked tunables, stops the Samsung thermal HAL, disables thermal throttling, and keeps values sticky.
+- `backup/` — stock partition backups pulled read-only from the device (gzip):
+  - `stock_dtbo.img.gz` (full 8 MB `dtbo` partition, DTBO table with 3 A30 overlay entries)
+  - `stock_dtb.img.gz` (full 8 MB `dtb` partition, DTBO table with 1 base DTB entry)
+  - `stock_boot.img.gz` (gzip of the 36 MB `boot` partition)
+  - `stock_vbmeta.img.gz` (gzip of the `vbmeta` partition)
+  - `checksums.txt` — SHA-256 sums
+  - Uncompressed `stock_dtbo.img` / `stock_dtb.img` are also kept locally at `~/a30-local-backup/`.
+- `tools/inspect_fdt.js` — Bun script to parse DTBO tables and dump selected FDT nodes/properties.
+- `docs/performance-tuning.md` — exact live tuning profile and verification results.
+- `docs/overclock-research.md` — Exynos 7904 ECT/DTB/DTBO findings and the overclock plan.
+
+## Current status
+
+- Aggressive CPU/GPU/HMP/VM/scheduler/I/O tuning persisted and verified after reboot.
+- Samsung thermal mitigations disabled:
+  - thermal zones `BIG`/`LITTLE`/`G3D` set to `disabled`
+  - GPU TMU throttle `tmu=0`
+  - CPU thermal hotplug disabled (`cpuhotplug/enabled=0`, BIG thresholds `200/190`)
+  - Samsung thermal HAL `sec-thermal-1-0` stopped
+  - `cpufreq_max_limit=-1`
+- A lightweight `perftune-sh` guard restores values within ~5 s if Samsung framework resets them (observed GPU min clock and swappiness being reset).
+- Hardware critical thermal shutdown and battery safety were left intact.
+- Stock DTBO/DTB have been dumped and analysed; **nothing has been flashed or modified for overclocking yet**.
+
+## Revert performance tuning on device
+
+```sh
+su -c 'mount -o rw,remount / && rm /system/etc/init/perftune.rc /system/etc/perftune.sh && sync && mount -o ro,remount /'
+```
+Then reboot.
+
+Stop the guard immediately without reboot if needed: `su -c 'setprop ctl.stop perftune-sh'`.
+
+## Restore stock partitions
+
+Verify checksum and restore the relevant partition with root:
+
+```sh
+# stock dtbo (uncompressed local copy or gunzip from repo backup)
+su -c 'gunzip -c /data/data/com.termux/files/home/a30-kernel/backup/stock_dtbo.img.gz | dd of=/dev/block/by-name/dtbo bs=1M conv=fsync'
+
+# stock dtb
+su -c 'gunzip -c /data/data/com.termux/files/home/a30-kernel/backup/stock_dtb.img.gz | dd of=/dev/block/by-name/dtb bs=1M conv=fsync'
+
+# stock boot (gunzip to partition)
+su -c 'gunzip -c /data/data/com.termux/files/home/a30-kernel/backup/stock_boot.img.gz | dd of=/dev/block/by-name/boot bs=1M conv=fsync'
+
+# stock vbmeta
+su -c 'gunzip -c /data/data/com.termux/files/home/a30-kernel/backup/stock_vbmeta.img.gz | dd of=/dev/block/by-name/vbmeta bs=1M conv=fsync'
+```
+
+Always keep the stock images somewhere off-device as well (Odin/download mode recovery).
