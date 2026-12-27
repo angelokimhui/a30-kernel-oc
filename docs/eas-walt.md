@@ -107,3 +107,41 @@ Verify after boot:
   - gz sha256: `14869f21540ff4009f35322ba804fc4c8acdbdecfa414e2e95d89aad5cc89509`
   - kernel sha256: `4f044f6a22fd333a88fbb6f326b141c59caf056ef9996d561a09b45651007705`
 - Flash `eas-port/boot.img`; `final-oc/dtbo.img` + `final-oc/vbmeta.img` unchanged.
+
+## Stage 4 — Final EAS boot + scheduler exit fix
+
+- Kernel branch `eas-walt`, commit `3c04665a`, build run `52176900336`
+- **Scheduler exit fix:** the Stage 1 Asus `__schedule()` port dropped the
+  A30 `TASK_DEAD` preempt-enable exception. `do_exit()` already holds
+  `preempt_disable()` before its final `schedule()`, so every exiting task hit
+  `BUG: scheduling while atomic ... 0x2` in `do_exit()+schedule()`, tainting
+  the kernel and flooding dmesg. Restored the `prev->state == TASK_DEAD`
+  `preempt_enable_no_resched_notrace()` before `schedule_debug()`, plus the
+  Samsung `exynos_ss_task()` trace hook.
+- Kernel Image sha256: `4c123dd01ae21a91129deadcd4ffa75964b9c4766127466dc1c7b180125df592`
+- `final-oc/boot.img` and `eas-port/boot.img` now contain the Stage 4 EAS
+  kernel, repacked on the current `final-oc/boot.img` base
+  (`250088710d028828fb9e92ac704670088f21cbe4916b58974f658ca146581b49`,
+  Magisk ramdisk preserved byte-for-byte; ramdisk sha256
+  `44c2d36a26aec9aa13bf7f409a6d5c1c0cdae5a8c542252f7c62e1b8c850a7c9`):
+  - raw boot sha256: `0d8ede5d4cd6d5b05c77cc9b78e522e76196672954023c6342848a9d82f62f91`
+  - gz copy `patched/boot_eas_walt_stage4.img.gz`: `2ec1d4d3b6c14eef2933c783bc8b69b4702db3183321ca6c639ea4d5198c78ff`
+- Previous known-good ArcticNebula (non-EAS) boot archived as
+  `patched/boot_final_oc_fallback.img.gz`:
+  `27fe829659fb31a9161fa2fe920d1b7dfded5adee1fbb88361005b164ac3a3e9`
+  (raw sha `250088710d028828fb9e92ac704670088f21cbe4916b58974f658ca146581b49`).
+- `final-oc/dtbo.img` + `final-oc/vbmeta.img` unchanged.
+- **perftune IOPP-ra fix:** this kernel's IOPP-ra patch requires the
+  `"temporary "` prefix on `/sys/block/mmcblk0/queue/read_ahead_kb`; plain
+  writes were silently ignored, leaving 128 KiB and making the guard retry
+  every 5 s. `perftune.rc` no longer writes the plain value, `perftune.sh`
+  writes `temporary 1024`, and the guard uses a `wge_ra` helper.
+  - `system/etc/init/perftune.rc` sha256:
+    `6b20399648f27ad44e1e679a3b5a8c6ca4a5ee793c589f6a40f49a24d618ff33`
+  - `system/etc/perftune.sh` sha256:
+    `fc1d6ee1b4c74c78e308dcc6f55a0eb8225aa158da3cf19e15c0c00447facbab`
+- Device verification after Stage 4 flash/reboot:
+  - dmesg free of `scheduling while atomic` / preempt warnings
+  - `read_ahead_kb` stable at 1024 and guard log no repeated raises
+  - governor `schedutil`, WALT `1/1`, `ENERGY_AWARE` on, `/sys/kernel/hmp`
+    present, policy6 max 2184000, GPU max 1100000, all 8 CPUs online

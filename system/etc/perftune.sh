@@ -47,8 +47,10 @@ w /sys/devices/platform/11500000.mali/highspeed_clock 1100000
 w /sys/devices/platform/11500000.mali/highspeed_delay 0
 
 # eMMC scheduler / read-ahead
+# IOPP-ra patch in this kernel requires the "temporary " prefix on
+# queue/read_ahead_kb writes; a plain number is silently ignored.
 w /sys/block/mmcblk0/queue/scheduler maple
-w /sys/block/mmcblk0/queue/read_ahead_kb 1024
+w /sys/block/mmcblk0/queue/read_ahead_kb "temporary 1024"
 
 # Memory interface minimum frequency
 w /sys/class/devfreq/17000010.devfreq_mif/scaling_devfreq_min 1014000
@@ -142,6 +144,18 @@ wge() { # path minimum
     fi
 }
 
+wge_ra() { # path minimum; IOPP-ra read_ahead_kb requires "temporary " prefix
+    [ -e "$1" ] || return 0
+    cur=
+    read -r cur < "$1" 2>/dev/null
+    case "$cur" in ''|*[!0-9]*) return 0 ;; esac
+    if [ "$cur" -lt "$2" ]; then
+        if echo "temporary $2" > "$1" 2>/dev/null; then
+            echo "guard raised $1: $cur -> $2"
+        fi
+    fi
+}
+
 weq_cat() { # path expected; for procfs nodes mksh read truncates
     [ -e "$1" ] || return 0
     cur=$(cat "$1" 2>/dev/null)
@@ -199,7 +213,7 @@ while true; do
                fi ;;
         esac
     fi
-    wge /sys/block/mmcblk0/queue/read_ahead_kb 1024
+    wge_ra /sys/block/mmcblk0/queue/read_ahead_kb 1024
 
     # MIF / swappiness floors and choices
     wge /sys/class/devfreq/17000010.devfreq_mif/scaling_devfreq_min 1014000
