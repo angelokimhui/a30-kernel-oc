@@ -170,14 +170,15 @@ WALT remains enabled as the utilization source (no PELT switch).
     and boosts to max on screen wake for 1000 ms; registered by Exynos devfreq
     core for MIF/INT devices and applied in `update_devfreq()`.
   - `CONFIG_DEVFREQ_BOOST=y` (no alternative cpufreq governors added).
-- **Stage 5 bootlogo hang fix (`0fae014c`, run `52180567693`):** `schedtune_css_online()`
-  runs during `cgroup_init_early()` before the root cgroup's kernfs node exists;
-  NULL-guarded `css->cgroup->kn` in `css_online()`/`write_default_values()`/
+- **Stage 5 bootlogo hang fix (`0fae014c` + `c8c8d05f`, run `52181785236`):**
+  `schedtune_css_online()` runs during early cgroup init before the root
+  cgroup's kernfs node exists; skip root css (`css->parent == NULL`) and
+  NULL-guard `css->cgroup->kn` in `css_online()`/`write_default_values()`/
   `filterSchedtune()`. Kernel Image sha256:
-  `7c4ccd57f6331615d6e29e553bbaacf7aaf964d0b06224f6b46044b405d4c869`
+  `72d5ddf42d5377b4024dd540e22949ce5616050e7165969db1cdb49af1f9bfe6`
 - Boot image (Magisk ramdisk preserved):
-  - `final-oc/boot.img` = `eas-port/boot.img` raw sha256 `c27f1f4d661b182fb71d0a21493655ad8b4ffa6f37180d5f3837e71647a8afa4`
-  - gz copy `patched/boot_eas_walt_stage5.img.gz`: `a2929096b7f8b735ee0a1ce1fa75bb53b13447bb074dfcaac83179906127ca86`
+  - `final-oc/boot.img` = `eas-port/boot.img` raw sha256 `19544975ac5f1a95175c2ccc9013f19d5218adf520670457f2271099a2659198`
+  - gz copy `patched/boot_eas_walt_stage5.img.gz`: `a26d62ecaccbdd10ffe108346374d578274784b4e6d7569a4b0a3189c35a0e5b`
 - Updated perftune (`system/etc/perftune.sh` sha256 `32e700c25d5dcf8977e66d092617799fe7aad7410c4b9c647fd6176412b2f18a`,
   `system/etc/init/perftune.rc` sha256 `6b20399648f27ad44e1e679a3b5a8c6ca4a5ee793c589f6a40f49a24d618ff33`) sets input boost, devfreq
   boost tunables via kernel defaults, and EAS schedtune defaults; guard keeps

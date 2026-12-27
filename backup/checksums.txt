@@ -19,7 +19,7 @@ bc796452d95ca89a9a0bafbd1534e58f5a8dd1af8066770be2e58df29b0bd8fb  stock_vbmeta_d
 # Stage 2 (little 1898) DTBO removed from repo: caused boot loop; see docs/oc-stage3.md
 
 # Final OC images (final-oc/): Stage 5 EAS/WALT kernel + schedtune boot fix, BIG 2184 + GPU 1100
-c27f1f4d661b182fb71d0a21493655ad8b4ffa6f37180d5f3837e71647a8afa4  final-oc/boot.img  (kernel sha256 7c4ccd57f6331615d6e29e553bbaacf7aaf964d0b06224f6b46044b405d4c869; Magisk ramdisk preserved)
+19544975ac5f1a95175c2ccc9013f19d5218adf520670457f2271099a2659198  final-oc/boot.img  (kernel sha256 72d5ddf42d5377b4024dd540e22949ce5616050e7165969db1cdb49af1f9bfe6; Magisk ramdisk preserved)
 36e29caf4b457f310caec983cbe303a7aaed6ae909232982b23c5c1f5d5728a0  final-oc/dtbo.img
 2f22948d92edba96aa43b80dc8077ccfa2bcf7c4c926bb94ac8788ea2b11a394  final-oc/vbmeta.img
 
@@ -27,9 +27,9 @@ c27f1f4d661b182fb71d0a21493655ad8b4ffa6f37180d5f3837e71647a8afa4  final-oc/boot.
 250088710d028828fb9e92ac704670088f21cbe4916b58974f658ca146581b49  patched/boot_final_oc_fallback.img (raw)
 27fe829659fb31a9161fa2fe920d1b7dfded5adee1fbb88361005b164ac3a3e9  patched/boot_final_oc_fallback.img.gz
 
-# EAS + WALT Stage 5 fixed boot (kernel 7c4ccd57f6331615d6e29e553bbaacf7aaf964d0b06224f6b46044b405d4c869; Magisk ramdisk preserved)
-c27f1f4d661b182fb71d0a21493655ad8b4ffa6f37180d5f3837e71647a8afa4  eas-port/boot.img (Stage 5 raw, schedtune fix)
-a2929096b7f8b735ee0a1ce1fa75bb53b13447bb074dfcaac83179906127ca86  patched/boot_eas_walt_stage5.img.gz
+# EAS + WALT Stage 5 fixed boot (kernel 72d5ddf42d5377b4024dd540e22949ce5616050e7165969db1cdb49af1f9bfe6; Magisk ramdisk preserved)
+19544975ac5f1a95175c2ccc9013f19d5218adf520670457f2271099a2659198  eas-port/boot.img (Stage 5 raw, schedtune fix)
+a26d62ecaccbdd10ffe108346374d578274784b4e6d7569a4b0a3189c35a0e5b  patched/boot_eas_walt_stage5.img.gz
 0d8ede5d4cd6d5b05c77cc9b78e522e76196672954023c6342848a9d82f62f91  patched/boot_eas_walt_stage4.img (raw)
 2ec1d4d3b6c14eef2933c783bc8b69b4702db3183321ca6c639ea4d5198c78ff  patched/boot_eas_walt_stage4.img.gz
 
