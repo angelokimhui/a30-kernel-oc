@@ -85,6 +85,11 @@ Checksums (see `backup/checksums.txt`):
 - stock_boot.img.gz: `a0d9fd3ab06832610606c575e74c9490062afc6c44183616b4dbfb7c444f44ee`
 - stock_vbmeta.img.gz: `4fdf1723ed9bd5d60cdfe829b0dd1af006773011ba1387821cc3e0a365b62baa`
 
+## Status
+
+Stage A has now been applied: see `docs/oc-stage1.md` and `tools/patch_dtbo.js`.
+Patched stock DTBO flashed to `/dev/block/by-name/dtbo`; verification pending reboot.
+
 ## Plan
 
 ### Stage A — DTBO-only overclock (preferred first test)

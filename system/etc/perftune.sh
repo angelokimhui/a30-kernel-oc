@@ -35,10 +35,10 @@ w /sys/kernel/hmp/packing_enable 1
 # GPU DVFS governor/tunables (governor first: selecting it resets locks)
 w /sys/kernel/gpu/gpu_governor Interactive
 w /sys/kernel/gpu/gpu_min_clock 450000
-w /sys/kernel/gpu/gpu_max_clock 845000
+w /sys/kernel/gpu/gpu_max_clock 1100000
 w /sys/devices/platform/11500000.mali/dvfs_period 50
 w /sys/devices/platform/11500000.mali/highspeed_load 75
-w /sys/devices/platform/11500000.mali/highspeed_clock 845000
+w /sys/devices/platform/11500000.mali/highspeed_clock 1100000
 w /sys/devices/platform/11500000.mali/highspeed_delay 0
 
 # Memory interface minimum frequency
@@ -146,18 +146,22 @@ while true; do
     # GPU: keep our governor, floor/ceiling, and TMU throttle off
     weq /sys/kernel/gpu/gpu_governor Interactive
     weq /sys/devices/platform/11500000.mali/tmu 0
-    wge /sys/kernel/gpu/gpu_max_clock 845000
+    wge /sys/kernel/gpu/gpu_max_clock 1100000
     wge /sys/kernel/gpu/gpu_min_clock 450000
+    weq /sys/devices/platform/11500000.mali/highspeed_clock 1100000
+    weq /sys/devices/platform/11500000.mali/highspeed_load 75
+    weq /sys/devices/platform/11500000.mali/highspeed_delay 0
+    weq /sys/devices/platform/11500000.mali/dvfs_period 50
 
     # CPU: do not allow frequency caps or lower floors
     weq /sys/devices/system/cpu/cpufreq/policy0/scaling_governor interactive
     weq /sys/devices/system/cpu/cpufreq/policy6/scaling_governor interactive
     wge /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 1586000
-    wge /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 1768000
+    wge /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 2184000
     wge /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 757000
     wge /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 1144000
     weq /sys/devices/system/cpu/cpufreq/policy0/interactive/hispeed_freq 1586000
-    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/hispeed_freq 1768000
+    weq /sys/devices/system/cpu/cpufreq/policy6/interactive/hispeed_freq 2184000
     weq /sys/devices/system/cpu/cpufreq/policy0/interactive/go_hispeed_load 65
     weq /sys/devices/system/cpu/cpufreq/policy6/interactive/go_hispeed_load 65
     weq /sys/devices/system/cpu/cpufreq/policy0/interactive/target_loads 70

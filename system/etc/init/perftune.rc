@@ -45,8 +45,8 @@ on property:sys.boot_completed=1
     # Big cluster (policy6: CPUs 6-7)
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor interactive
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 1144000
-    write /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 1768000
-    write /sys/devices/system/cpu/cpufreq/policy6/interactive/hispeed_freq 1768000
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 2184000
+    write /sys/devices/system/cpu/cpufreq/policy6/interactive/hispeed_freq 2184000
     write /sys/devices/system/cpu/cpufreq/policy6/interactive/go_hispeed_load 65
     write /sys/devices/system/cpu/cpufreq/policy6/interactive/target_loads 70
     write /sys/devices/system/cpu/cpufreq/policy6/interactive/above_hispeed_delay 0

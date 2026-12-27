@@ -1,13 +1,19 @@
-# Compressed backups stored in this repo
+# Stock partition backups (compressed, in repo)
 da2bb575418f7019d9f6467025516054a61d1c8776053bc46218605bd78caee3  stock_dtbo.img.gz
 4f944af6a635c0287cff18a8b788be8c5aee70e3a8f2facff891053fded80589  stock_dtb.img.gz
 a0d9fd3ab06832610606c575e74c9490062afc6c44183616b4dbfb7c444f44ee  stock_boot.img.gz
 4fdf1723ed9bd5d60cdfe829b0dd1af006773011ba1387821cc3e0a365b62baa  stock_vbmeta.img.gz
 
-# Uncompressed partition images (kept locally at ../a30-local-backup)
+# Stock partition images (uncompressed, kept locally at ../a30-local-backup)
 2ded5a6b2a039dad1a51042c62d3ed4464a9079f9b3179695107a6fd1e5b770c  stock_dtbo.img
 890888f7ea49cef75b4512d55d0811e6e1e56d8be7de37188b2fa5e829e1006e  stock_dtb.img
 
-# Persisted tuning files
-fab56da2c25cd448d5c463bf4f73b88707504bab4beefa5d3f03a42dfea267f4  system/etc/init/perftune.rc
-c7aa21129181cf12cbdf31200e199469019c2d2e4da4e19b68130cd27979c15d  system/etc/perftune.sh
+# Stage A patched DTBO (big 2184000 / GPU 1100000)
+36e29caf4b457f310caec983cbe303a7aaed6ae909232982b23c5c1f5d5728a0  stock_dtbo_oc_1100_2184.img (raw)
+d80f75a670090c3299c6e8d1103bcab4551518af012b8531bbfc3240943174fb  stock_dtbo_oc_1100_2184.img.gz
+
+# Persisted tuning files (Stage A)
+a61396eb32dc2c5f241381c8d3f25958befaff29f14578d178f222386b9fb639  system/etc/init/perftune.rc
+7f28e1914dc8810d4d957aa0148cb7a45ce1bb10c95b6b277505861e72d5c603  system/etc/perftune.sh
+bfd02c00c6f6a9cb7cdc4787b77dca437682dd5779936deef49c753887b017ac  tools/inspect_fdt.js
+5948521540bfaa59570556a4f1a86e3b3aa6a9dc0ea4218d343c731149d2f395  tools/patch_dtbo.js

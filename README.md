@@ -39,7 +39,8 @@ bootloader).
   - `cpufreq_max_limit=-1`
 - A lightweight `perftune-sh` guard restores values within ~5 s if Samsung framework resets them (observed GPU min clock and swappiness being reset).
 - Hardware critical thermal shutdown and battery safety were left intact.
-- Stock DTBO/DTB have been dumped and analysed; **nothing has been flashed or modified for overclocking yet**.
+- Stock DTBO/DTB have been dumped and analysed.
+- **Stage A DTBO-only overclock applied and flashed:** big CPU cap 1768000 → 2184000, GPU cap 845000 → 1100000, constraint/UFC tables expanded in the stock A30 DTBO overlays (patched from stock, all other fragments untouched). Verification after reboot pending. See `docs/oc-stage1.md`; patched image in `patched/stock_dtbo_oc_1100_2184.img.gz`.
 
 ## Revert performance tuning on device
 
