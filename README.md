@@ -43,9 +43,9 @@ bootloader).
 - A lightweight `perftune-sh` guard restores values within ~5 s if Samsung framework resets them (observed GPU min clock and swappiness being reset).
 - Hardware critical thermal shutdown and battery safety were left intact.
 - Stock DTBO/DTB have been dumped and analysed.
-- **Stage A DTBO-only overclock patched:** big CPU cap 1768000 → 2184000, GPU cap 845000 → 1100000, constraint/UFC tables expanded in the stock A30 DTBO overlays (patched from stock, all other fragments untouched). Patched image in `patched/stock_dtbo_oc_1100_2184.img.gz`.
-- **Patched vbmeta prepared:** `patched/stock_vbmeta_disabled.img.gz` (AVB `flags=3`, Magisk Samsung method) disables boot verification/dm-verity so the unsigned patched DTBO (and custom boot/system) are accepted. It must be flashed together with the patched DTBO; see `docs/vbmeta-patch.md`.
-- Current incident: custom DTBO flashed without patched vbmeta → bootloader error in Download mode; recover with stock DTBO first, then flash patched vbmeta + patched DTBO.
+- **Stage A DTBO-only overclock patched and flashed:** big CPU DT cap 1768000 → 2184000, GPU DT cap 845000 → 1100000, constraint/UFC tables expanded in the stock A30 DTBO overlays (patched from stock, all other fragments untouched). Patched image in `patched/stock_dtbo_oc_1100_2184.img.gz`.
+- **Patched vbmeta flashed:** `patched/stock_vbmeta_disabled.img.gz` (AVB `flags=3`, Magisk Samsung method) disables boot verification/dm-verity so the unsigned patched DTBO (and custom boot/system) are accepted. Device boots; `verifiedbootstate=orange`; see `docs/vbmeta-patch.md`.
+- **Post-reboot verification:** GPU DT table now exposes `1001000` and `1100000` OPPs (`gpu_freq_table`), and the GPU DT max is `1100000`; however kernel `gpu_max_clock_limit` from CAL/ECT is still **845000**, so the interactive governor clamps highspeed/step to 845000. Big CPU still maxes at **1768000** because `exynos-acme` takes `min(CAL_max, DT_max)` and CAL returns 1768000. DTBO-only OC is therefore staged/exposed but **not active**; Stage B kernel patch is needed. Guard floors fixed to avoid repeated clamped-value writes. See `docs/oc-stage1.md` for full verification results.
 
 ## Revert performance tuning on device
 

@@ -18,6 +18,6 @@ bc796452d95ca89a9a0bafbd1534e58f5a8dd1af8066770be2e58df29b0bd8fb  stock_vbmeta_d
 
 # Persisted tuning files (Stage A)
 a61396eb32dc2c5f241381c8d3f25958befaff29f14578d178f222386b9fb639  system/etc/init/perftune.rc
-7f28e1914dc8810d4d957aa0148cb7a45ce1bb10c95b6b277505861e72d5c603  system/etc/perftune.sh
+22fd8677892d4da1f802de22fe758ebac105c971e9263126cb2b9d594bbe50bb  system/etc/perftune.sh
 bfd02c00c6f6a9cb7cdc4787b77dca437682dd5779936deef49c753887b017ac  tools/inspect_fdt.js
 5948521540bfaa59570556a4f1a86e3b3aa6a9dc0ea4218d343c731149d2f395  tools/patch_dtbo.js
