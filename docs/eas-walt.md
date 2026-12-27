@@ -76,3 +76,34 @@ Verify after boot:
   - kernel sha256: `c9bbe5d9ce65f11f4f58b2789fed5e439f840028e7e8545db5af7e25843db3bb`
   - kernel string: `Linux version 4.4.177-ArcticNebula-EAS`
 - Flash with `su -c 'dd if=eas-port/boot.img of=/dev/block/by-name/boot bs=1M conv=fsync'`.
+
+## Stage 3 — HMP/perf boost redirected to EAS + perftune switch
+
+- Kernel branch `eas-walt`, commits `75b7da9f` + `48318a28`, build run `52173913073`
+- Legacy Samsung HMP boost API implemented in `kernel/sched/boost.c` as an
+  EAS/schedtune compatibility shim:
+  - `set_hmp_boost`, `set_hmp_family_boost`, `set_hmp_semiboost`,
+    `set_hmp_boostpulse` (timed via timer), `set_hmp_selective_boost`,
+    aggressive migration/yield flags and getters are exported
+  - maps boost levels into a global schedtune boost overlay in
+    `tune.c` (`schedtune_set_eas_boost`), applied to EAS task placement and
+    positive schedutil util margin (`boosted_cpu_util`)
+  - recreates `/sys/kernel/hmp/*` compatibility nodes (`boost`, `boostpulse`,
+    `boostpulse_duration`, `semiboost`, `family_boost`, `selective_boost`,
+    threshold/migration/packing knobs) so Samsung perf HAL writes work
+  - `/proc/sys/kernel/sched_boost` now drives the same EAS boost path
+- Re-enabled HMP boost callsites under EAS/WALT:
+  - Mali r26p0/r25p1/r19p0 EGL/VK boost callbacks and CL_BOOST fields
+  - Exynos UFC `control_hmp_boost()`
+  - sec_argos / abox / fimc-is calls now take effect through the shim
+- Userspace `perftune.rc` / `perftune.sh` updated (repo commit `331a9e1`):
+  - governor changed from `interactive` to `schedutil` (policy0/policy6)
+  - removed all `interactive/*` writes and guard checks
+  - added schedutil rate-limit tunables + WALT sysctl guards
+  - BIG max-freq guard floor corrected to 2184000
+- Current Stage 3 image: `eas-port/boot.img` (gzip
+  `patched/boot_eas_walt_stage3.img.gz`)
+  - raw boot sha256: `dd752e835febe3bc52b195c0f42e6af817a2bcfb41fbf0f0a7afc1ff19394913`
+  - gz sha256: `14869f21540ff4009f35322ba804fc4c8acdbdecfa414e2e95d89aad5cc89509`
+  - kernel sha256: `4f044f6a22fd333a88fbb6f326b141c59caf056ef9996d561a09b45651007705`
+- Flash `eas-port/boot.img`; `final-oc/dtbo.img` + `final-oc/vbmeta.img` unchanged.

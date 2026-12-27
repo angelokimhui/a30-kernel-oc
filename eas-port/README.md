@@ -1,15 +1,17 @@
 # EAS + WALT port images
 
-## Stage 2 — EAS enabled (WALT + EAS, ArcticNebula-EAS)
+## Stage 3 — HMP/perf boost redirect + schedutil perftune
 
 - `boot.img` — raw 36 MiB boot image, Magisk ramdisk preserved
-- sha256: `3906cabab8aa95c1e08de739885f1a01e680d0b0354713a9a0f2a9e931c50078`
-- kernel: `c9bbe5d9ce65f11f4f58b2789fed5e439f840028e7e8545db5af7e25843db3bb`
-- kernel branch `eas-walt`, build run `52172352985`
-- gz copy: `patched/boot_eas_walt_stage2.img.gz`
+- sha256: `dd752e835febe3bc52b195c0f42e6af817a2bcfb41fbf0f0a7afc1ff19394913`
+- kernel: `4f044f6a22fd333a88fbb6f326b141c59caf056ef9996d561a09b45651007705`
+- kernel branch `eas-walt`, build run `52173913073`
+- gz copy: `patched/boot_eas_walt_stage3.img.gz`
+- Requires updated `/system/etc/init/perftune.rc` + `/system/etc/perftune.sh`
+  from repo `331a9e1` (schedutil governor, no interactive settings).
 
-Stage 1 (WALT only) remains at `patched/boot_eas_walt_stage1.img.gz`
-(raw sha256 `d3153a62eb0f3e8614ee6d746c730095da7f3db113ba06e7dd51fc7b7e36f7f8`).
+Previous stages remain at `patched/boot_eas_walt_stage1.img.gz` and
+`patched/boot_eas_walt_stage2.img.gz`.
 
 Flash:
 ```sh

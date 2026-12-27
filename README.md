@@ -49,7 +49,7 @@ bootloader).
 - **Stage 2 (LITTLE 1898 MHz) reverted — boot loop.** Kernel `of-thermal.c` LITTLE rescale, DTBO `cpufreq/domain@0` override and perftune policy0 1898000 are reverted.
 - **Stage 3 final OC (little reverted, BIG 2184 + GPU 1100):** `final-oc/boot.img` rebuilt from kernel `a38c992d` (little OC reverted; BIG DT max override + `b_r26p0` GPU 1100 override + Magisk `skip_initramfs` fix + Magisk ramdisk preserved; kernel sha256 `cbc40c85…`, boot sha256 `2411bc77…`), `final-oc/dtbo.img` = Stage A big/GPU DTBO (`36e29caf…`, no little override), `final-oc/vbmeta.img` = AVB flags=3 (`2f22948d…`), perftune restored to Stage 1 (policy0 1586000, policy6 2184000, GPU 1100000). Flash commands and check list in `docs/oc-stage3.md`.
 
-- **EAS + WALT port:** branch `eas-walt`, kernel renamed **ArcticNebula-EAS**. Stage 1 (`594a29db`) WALT+schedutil; Stage 2 (`d5c17d27`) enables EAS with built-in A30 energy model. Current test image: `eas-port/boot.img` (Stage 2 raw sha256 `3906caba…`, gz `patched/boot_eas_walt_stage2.img.gz`); details in `docs/eas-walt.md`.
+- **EAS + WALT port:** branch `eas-walt`, kernel renamed **ArcticNebula-EAS**. Stage 1 (`594a29db`) WALT+schedutil; Stage 2 (`d5c17d27`) enables EAS with built-in A30 energy model; Stage 3 (`48318a28`) redirects HMP/perf boosts to EAS/schedtune + `/sys/kernel/hmp` shim and updates perftune to schedutil (`331a9e1`). Current test image: `eas-port/boot.img` (Stage 3 raw sha256 `dd752e83…`, gz `patched/boot_eas_walt_stage3.img.gz`); details in `docs/eas-walt.md`.
 
 ## Revert performance tuning on device
 
