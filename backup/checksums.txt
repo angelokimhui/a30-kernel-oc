@@ -24,7 +24,9 @@ bc796452d95ca89a9a0bafbd1534e58f5a8dd1af8066770be2e58df29b0bd8fb  stock_vbmeta_d
 2f22948d92edba96aa43b80dc8077ccfa2bcf7c4c926bb94ac8788ea2b11a394  final-oc/vbmeta.img
 
 # EAS + WALT Stage 1 test boot (kernel 08d6d0e2; schedutil/WALT, EAS off; Magisk ramdisk preserved)
-d3153a62eb0f3e8614ee6d746c730095da7f3db113ba06e7dd51fc7b7e36f7f8  eas-port/boot.img (raw; also patched/boot_eas_walt_stage1.img)
+d3153a62eb0f3e8614ee6d746c730095da7f3db113ba06e7dd51fc7b7e36f7f8  patched/boot_eas_walt_stage1.img (raw)
+3906cabab8aa95c1e08de739885f1a01e680d0b0354713a9a0f2a9e931c50078  eas-port/boot.img (Stage 2 raw; kernel c9bbe5d9)
+039930d94200b89a5a736ad5f229d5d609856d48652212ebc733ef821312feb1  patched/boot_eas_walt_stage2.img.gz
 949bf34166690339f44ba280dbe2f780f638e515ef2f4d893099f6bf668660d6  boot_eas_walt_stage1.img.gz
 
 # Fixed OC boot image (kernel d0afd0d: OC patches + skip_initramfs ignored for Magisk)

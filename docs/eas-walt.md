@@ -58,3 +58,21 @@ Verify after boot:
 - WALT controls active: `cat /proc/sys/kernel/sched_use_walt_cpu_util` / `sched_use_walt_task_util` = 1
 - big GPU/CPU OC still present (`policy6/cpuinfo_max_freq` = 2184000, GPU max 1100000)
 - no panic/bootloop; dmesg check for `sched-energy`/WALT errors.
+
+## Stage 2 — EAS enabled + ArcticNebula-EAS
+
+- Kernel branch `eas-walt`, commit `d5c17d27`, build run `52172352985`
+- Kernel renamed to `ArcticNebula-EAS` (`CONFIG_LOCALVERSION="-ArcticNebula-EAS"`)
+- `CONFIG_DEFAULT_USE_ENERGY_AWARE=y` (EAS task placement active; WALT remains
+  the utilization source, PELT fallback available via sysctls)
+- DT has no `sched-energy-costs`, so `kernel/sched/energy.c` now installs a
+  built-in A30 energy model for 6×A53 + 2×A73 (ascending OPP tables, capacity
+  scaling matching A73=1024 / A53=303, idle states, both SD_LEVEL0/1 sge views
+  populated so DIE-domain EAS can compare LITTLE vs BIG clusters)
+- Current test image: `eas-port/boot.img` (gzip copy
+  `patched/boot_eas_walt_stage2.img.gz`)
+  - raw boot sha256: `3906cabab8aa95c1e08de739885f1a01e680d0b0354713a9a0f2a9e931c50078`
+  - gz sha256: `039930d94200b89a5a736ad5f229d5d609856d48652212ebc733ef821312feb1`
+  - kernel sha256: `c9bbe5d9ce65f11f4f58b2789fed5e439f840028e7e8545db5af7e25843db3bb`
+  - kernel string: `Linux version 4.4.177-ArcticNebula-EAS`
+- Flash with `su -c 'dd if=eas-port/boot.img of=/dev/block/by-name/boot bs=1M conv=fsync'`.

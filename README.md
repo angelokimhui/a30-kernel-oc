@@ -49,7 +49,7 @@ bootloader).
 - **Stage 2 (LITTLE 1898 MHz) reverted — boot loop.** Kernel `of-thermal.c` LITTLE rescale, DTBO `cpufreq/domain@0` override and perftune policy0 1898000 are reverted.
 - **Stage 3 final OC (little reverted, BIG 2184 + GPU 1100):** `final-oc/boot.img` rebuilt from kernel `a38c992d` (little OC reverted; BIG DT max override + `b_r26p0` GPU 1100 override + Magisk `skip_initramfs` fix + Magisk ramdisk preserved; kernel sha256 `cbc40c85…`, boot sha256 `2411bc77…`), `final-oc/dtbo.img` = Stage A big/GPU DTBO (`36e29caf…`, no little override), `final-oc/vbmeta.img` = AVB flags=3 (`2f22948d…`), perftune restored to Stage 1 (policy0 1586000, policy6 2184000, GPU 1100000). Flash commands and check list in `docs/oc-stage3.md`.
 
-- **EAS + WALT port (Stage 1 test):** branch `eas-walt` (kernel `594a29db`, based on `8cb4db78`) ports Asus SDM660 WALT+EAS scheduler with WALT enabled, schedutil default, HMP off, EAS still off (`DEFAULT_USE_ENERGY_AWARE=n`). Test boot image: `eas-port/boot.img` (raw; gz copy `patched/boot_eas_walt_stage1.img.gz`, raw sha256 `d3153a62…`); details in `docs/eas-walt.md`.
+- **EAS + WALT port:** branch `eas-walt`, kernel renamed **ArcticNebula-EAS**. Stage 1 (`594a29db`) WALT+schedutil; Stage 2 (`d5c17d27`) enables EAS with built-in A30 energy model. Current test image: `eas-port/boot.img` (Stage 2 raw sha256 `3906caba…`, gz `patched/boot_eas_walt_stage2.img.gz`); details in `docs/eas-walt.md`.
 
 ## Revert performance tuning on device
 
