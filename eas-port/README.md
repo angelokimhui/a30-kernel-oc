@@ -1,19 +1,18 @@
 # EAS + WALT port images
 
-## Stage 4 — final EAS boot + scheduler exit fix
+## Stage 5 — input boost, devfreq boost, schedtune assist, schedutil tuning
 
 - `boot.img` — raw 36 MiB boot image, Magisk ramdisk preserved
-- sha256: `0d8ede5d4cd6d5b05c77cc9b78e522e76196672954023c6342848a9d82f62f91`
-- kernel: `4c123dd01ae21a91129deadcd4ffa75964b9c4766127466dc1c7b180125df592`
-- kernel branch `eas-walt`, commit `3c04665a`, build run `52176900336`
-- gz copy: `patched/boot_eas_walt_stage4.img.gz`
+- sha256: `699e9ac0ce4004e15b5c54cb58abaab480774123925626d7d85d90a2bbe8c8be`
+- kernel: `8bb86c861b2852a8d75135177650c28a0a0633cb425e2e35f836b853a839b9f4`
+- kernel branch `eas-walt`, commits `c6d6e380`, `4edcbbb5`, `0685f0aa`, build run `52179548435`
+- gz copy: `patched/boot_eas_walt_stage5.img.gz`
 - Requires updated `/system/etc/init/perftune.rc` + `/system/etc/perftune.sh`
-  (IOPP-ra `read_ahead_kb` "temporary" fix, schedutil governor, no
-  interactive settings).
+  (CPU input boost params, EAS schedtune defaults, WALT enabled,
+  `down_rate_limit_us=15000`).
 
-Previous stages remain at `patched/boot_eas_walt_stage1.img.gz`,
-`patched/boot_eas_walt_stage2.img.gz` and
-`patched/boot_eas_walt_stage3.img.gz`. Known-good non-EAS fallback is
+Previous stages remain at `patched/boot_eas_walt_stage1.img.gz` through
+`stage4.img.gz`. Known-good non-EAS fallback is
 `patched/boot_final_oc_fallback.img.gz`.
 
 Flash:

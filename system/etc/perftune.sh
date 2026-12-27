@@ -30,12 +30,22 @@ w /sys/devices/system/cpu/cpufreq/policy0/scaling_governor schedutil
 w /sys/devices/system/cpu/cpufreq/policy6/scaling_governor schedutil
 w /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
 w /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us 500
-w /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 5000
-w /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 5000
+w /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 15000
+w /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 15000
 w /sys/devices/system/cpu/cpufreq/policy0/schedutil/iowait_boost_enable 1
 w /sys/devices/system/cpu/cpufreq/policy6/schedutil/iowait_boost_enable 1
 w /proc/sys/kernel/sched_use_walt_cpu_util 1
 w /proc/sys/kernel/sched_use_walt_task_util 1
+
+# EAS/schedtune defaults (also applied by kernel STUNE_ASSIST)
+w /dev/stune/top-app/schedtune.boost 1
+w /dev/stune/top-app/schedtune.prefer_idle 1
+w /dev/stune/foreground/schedtune.prefer_idle 1
+
+# CPU input boost (cpu-boost driver): LITTLE 1.35G / BIG 1.56G for 60 ms
+w /sys/module/cpu_boost/parameters/input_boost_freq "0:1352000 6:1560000"
+w /sys/module/cpu_boost/parameters/input_boost_ms 60
+w /sys/module/cpu_boost/parameters/sched_boost_on_input 1
 
 # GPU DVFS governor/tunables (governor first: selecting it resets locks)
 w /sys/kernel/gpu/gpu_governor Interactive
@@ -89,6 +99,12 @@ for f in \
     /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us \
     /proc/sys/kernel/sched_use_walt_cpu_util \
     /proc/sys/kernel/sched_use_walt_task_util \
+    /dev/stune/top-app/schedtune.boost \
+    /dev/stune/top-app/schedtune.prefer_idle \
+    /dev/stune/foreground/schedtune.prefer_idle \
+    /sys/module/cpu_boost/parameters/input_boost_freq \
+    /sys/module/cpu_boost/parameters/input_boost_ms \
+    /sys/module/cpu_boost/parameters/sched_boost_on_input \
     /sys/kernel/gpu/gpu_governor \
     /sys/kernel/gpu/gpu_min_clock \
     /sys/kernel/gpu/gpu_max_clock \
@@ -187,12 +203,28 @@ while true; do
     wge /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 1144000
     weq /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
     weq /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us 500
-    weq /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 5000
-    weq /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 5000
+    weq /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 15000
+    weq /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 15000
     weq /sys/devices/system/cpu/cpufreq/policy0/schedutil/iowait_boost_enable 1
     weq /sys/devices/system/cpu/cpufreq/policy6/schedutil/iowait_boost_enable 1
     weq_cat /proc/sys/kernel/sched_use_walt_cpu_util 1
     weq_cat /proc/sys/kernel/sched_use_walt_task_util 1
+
+    # EAS schedtune + CPU input boost guard
+    weq /dev/stune/top-app/schedtune.boost 1
+    weq /dev/stune/top-app/schedtune.prefer_idle 1
+    weq /dev/stune/foreground/schedtune.prefer_idle 1
+    weq /sys/module/cpu_boost/parameters/input_boost_ms 60
+    weq /sys/module/cpu_boost/parameters/sched_boost_on_input 1
+    if [ -r /sys/module/cpu_boost/parameters/input_boost_freq ]; then
+        read -r cur < /sys/module/cpu_boost/parameters/input_boost_freq
+        case "$cur" in
+            *"0:1352000"*"6:1560000"*) ;;
+            *) if echo "0:1352000 6:1560000" > /sys/module/cpu_boost/parameters/input_boost_freq 2>/dev/null; then
+                   echo "guard restored input_boost_freq: $cur -> 0:1352000 6:1560000"
+               fi ;;
+        esac
+    fi
 
     # Thermal-mitigation guard
     weq /sys/class/thermal/thermal_zone0/mode disabled

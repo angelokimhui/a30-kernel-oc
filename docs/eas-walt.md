@@ -145,3 +145,36 @@ Verify after boot:
   - `read_ahead_kb` stable at 1024 and guard log no repeated raises
   - governor `schedutil`, WALT `1/1`, `ENERGY_AWARE` on, `/sys/kernel/hmp`
     present, policy6 max 2184000, GPU max 1100000, all 8 CPUs online
+
+## Stage 5 — Input boost, devfreq boost, schedtune assist, schedutil tuning
+
+Kernel branch `eas-walt`, commits `c6d6e380`, `4edcbbb5`, `0685f0aa` (build run `52179548435`).
+WALT remains enabled as the utilization source (no PELT switch).
+
+- **CPU input boost (`drivers/cpufreq/cpu-boost.c`, from Asus donor):**
+  - `CONFIG_CPU_BOOST=y`; touch/key input raises cpufreq policy min for 60 ms
+    via CPUFREQ_ADJUST (`0:1352000 6:1560000`) and triggers a timed EAS/HMP
+    compatibility pulse through `set_hmp_boostpulse()` when
+    `sched_boost_on_input=1`.
+- **SchedTune assist / dynamic boost (from Asus + Mystic):**
+  - added missing Kconfig entries and enabled `CONFIG_STUNE_ASSIST=y` and
+    `CONFIG_DYNAMIC_STUNE_BOOST=y`; defaults applied in `css_online` so the
+    newly created cgroup is valid: `top-app` boost=1/prefer_idle=1/sched_boost=10,
+    `foreground` prefer_idle=1; tracked `st_ta` for dynamic boost.
+- **schedutil tuning:**
+  - `up_rate_limit_us=500`, `down_rate_limit_us=15000` (from 5000) to reduce
+    frequency bouncing during scrolling/UI.
+  - screen-off iowait boost disabled via fb notifier (from Mystic).
+- **Devfreq boost (`drivers/devfreq/devfreq_boost.c`, adapted from Asus):**
+  - boosts Exynos MIF to 1352000 kHz and INT to 333000 kHz on input for 100 ms,
+    and boosts to max on screen wake for 1000 ms; registered by Exynos devfreq
+    core for MIF/INT devices and applied in `update_devfreq()`.
+  - `CONFIG_DEVFREQ_BOOST=y` (no alternative cpufreq governors added).
+- Kernel Image sha256: `8bb86c861b2852a8d75135177650c28a0a0633cb425e2e35f836b853a839b9f4`
+- Boot image (Magisk ramdisk preserved):
+  - `final-oc/boot.img` = `eas-port/boot.img` raw sha256 `699e9ac0ce4004e15b5c54cb58abaab480774123925626d7d85d90a2bbe8c8be`
+  - gz copy `patched/boot_eas_walt_stage5.img.gz`: `2429186854711b84765ce4d18702f12b0871d6d616e1a03e07287ca7dacbec4e`
+- Updated perftune (`system/etc/perftune.sh` sha256 `32e700c25d5dcf8977e66d092617799fe7aad7410c4b9c647fd6176412b2f18a`,
+  `system/etc/init/perftune.rc` sha256 `6b20399648f27ad44e1e679a3b5a8c6ca4a5ee793c589f6a40f49a24d618ff33`) sets input boost, devfreq
+  boost tunables via kernel defaults, and EAS schedtune defaults; guard keeps
+  them and `down_rate_limit_us=15000`.
