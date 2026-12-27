@@ -156,11 +156,11 @@ while true; do
     # CPU: do not allow frequency caps or lower floors
     weq /sys/devices/system/cpu/cpufreq/policy0/scaling_governor interactive
     weq /sys/devices/system/cpu/cpufreq/policy6/scaling_governor interactive
-    wge /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 1586000
+    wge /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 1898000
     wge /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 1768000
     wge /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 757000
     wge /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 1144000
-    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/hispeed_freq 1586000
+    weq /sys/devices/system/cpu/cpufreq/policy0/interactive/hispeed_freq 1898000
     weq /sys/devices/system/cpu/cpufreq/policy6/interactive/hispeed_freq 2184000
     weq /sys/devices/system/cpu/cpufreq/policy0/interactive/go_hispeed_load 65
     weq /sys/devices/system/cpu/cpufreq/policy6/interactive/go_hispeed_load 65

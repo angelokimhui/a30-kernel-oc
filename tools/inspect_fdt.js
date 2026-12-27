@@ -15,7 +15,7 @@ function parseFdt(fdt, tag) {
   };
   let p = offStruct, end = offStruct + sizeStruct;
   const stack = [];
-  const wantPath = /(^|\/)(fragment@16\/__overlay__|fragment@model\/__overlay__\/cpufreq.*|fragment@model\/__overlay__\/cpufreq-ufc.*|mali@11500000)$/;
+  const wantPath = /(^|\/)(fragment@16\/__overlay__|fragment@model\/__overlay__\/(cpufreq|cpufreq-ufc)(\/.*)?|cpufreq(\/.*)?|cpufreq-ufc(\/.*)?|mali@11500000)$/;
   while (p < end) {
     const tok = be(p); p += 4;
     if (tok === 1) {
