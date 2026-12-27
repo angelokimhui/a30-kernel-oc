@@ -1,5 +1,11 @@
 # Stage 2 — LITTLE core 1.9 GHz + GPU fix
 
+> **REVERTED in Stage 3 (`docs/oc-stage3.md`).** The LITTLE 1898000 OC (kernel
+> `of-thermal.c`, DTBO `domain@0`, perftune policy0) caused a boot loop on the
+> A30. Do not flash the 1898 DTBO or Stage 2 kernel. Stage 3 keeps BIG 2184 +
+> fixed GPU 1100 with stock LITTLE (1586000). The 1898 DTBO artifact was
+> removed from `patched/`; it remains only in git history.
+
 Target: LITTLE Cortex-A53 max **1898000 kHz** (closest OPP to 1.9 GHz; ECT also lists 2002000).
 
 ## DTBO changes (stock DTBO binary patched by tools/patch_dtbo.js)
